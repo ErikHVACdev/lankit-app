@@ -29,7 +29,7 @@ html,body{margin:0;min-height:100%;background:linear-gradient(160deg,var(--top),
 .gate button:disabled{opacity:.6;cursor:progress}
 .gate .error{color:var(--bad);font-weight:600}
 .gate .error:empty{display:none}
-`;let p=null;async function S(){if(p)return p;const e=await fetch("./assets/pt-98bd2b8d51f4.bin");if(!e.ok)throw new Error(String(e.status));return p=new Uint8Array(await e.arrayBuffer()),p}async function v(e){document.getElementById("gate-style")?.remove();const t=document.createElement("style");t.textContent=e.css,document.head.append(t),document.body.innerHTML=e.body,window.questLock=async()=>{await I().catch(()=>{}),location.reload()},await import(URL.createObjectURL(new Blob([e.js],{type:"text/javascript"})))}function y(e=""){document.body.innerHTML=`<main class="gate"><form autocomplete="on">
+`;let p=null;async function S(){if(p)return p;const e=await fetch("./assets/pt-398697649aeb.bin");if(!e.ok)throw new Error(String(e.status));return p=new Uint8Array(await e.arrayBuffer()),p}async function v(e){document.getElementById("gate-style")?.remove();const t=document.createElement("style");t.textContent=e.css,document.head.append(t),document.body.innerHTML=e.body,window.questLock=async()=>{await I().catch(()=>{}),location.reload()},await import(URL.createObjectURL(new Blob([e.js],{type:"text/javascript"})))}function y(e=""){document.body.innerHTML=`<main class="gate"><form autocomplete="on">
     <h1>LanKit</h1>
     <p>Esta app es privada. Entra con tu usuario y tu contrase\xF1a.</p>
     <label>Usuario<input type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>

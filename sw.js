@@ -1,13 +1,16 @@
 // Generado al compilar (tools/build.ts). No se edita a mano.
-const CACHE = 'lankit-ebb1087031fc';
+// La caché lleva la carpeta (/lankit-app/): en erikhvacdev.github.io hay otras apps, y la primera LanKit (/lankit/)
+// borra todas las cachés que empiezan por «lankit-» menos la suya
+const PREFIX = 'lk:' + new URL(self.registration.scope).pathname;
+const CACHE = PREFIX + 'bda52c17d769';
 const FILES = [
   "./",
   "./apple-touch-icon.png",
-  "./assets/convert-fd5615cc9077.bin",
-  "./assets/index-e655adfddac2.bin",
-  "./assets/leak-9caf4501182b.bin",
-  "./assets/pt-98bd2b8d51f4.bin",
-  "./assets/superheat-a05a684c31e6.bin",
+  "./assets/convert-e5f8b40ddb6c.bin",
+  "./assets/index-c1ab8135167c.bin",
+  "./assets/leak-ebe13ac6cd1c.bin",
+  "./assets/pt-398697649aeb.bin",
+  "./assets/superheat-7342ebae065a.bin",
   "./convert.html",
   "./icon-192.png",
   "./icon-512.png",
@@ -27,7 +30,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('lankit-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

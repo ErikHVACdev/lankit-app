@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0E3646" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <!-- Transición entre páginas; aquí y no en el CSS para que esté antes de navegar -->
+    <style>@view-transition { navigation: auto; }</style>
+    <title>LanKit · BTI Pro</title>
+  </head>
+  <body>
+<script>(()=>{const f=new TextEncoder,E=new TextDecoder,B=e=>e.trim().toLocaleLowerCase("es");async function g(e,t){const r=await crypto.subtle.digest("SHA-256",f.encode(`quests
+${B(e)}`)),n=await crypto.subtle.importKey("raw",f.encode(t.trim()),"PBKDF2",!1,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:r,iterations:6e5},n,{name:"AES-GCM",length:256},!1,["encrypt","decrypt"])}async function m(e,t){return new Uint8Array(await new Response(new Blob([e]).stream().pipeThrough(t)).arrayBuffer())}async function K(e,t,r){const n=await g(t,r),a=await m(JSON.stringify(e),new CompressionStream("gzip")),o=crypto.getRandomValues(new Uint8Array(12)),i=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:o},n,a)),s=new Uint8Array(12+i.length);return s.set(o),s.set(i,12),s}const c=f.encode("QSL2"),d=60;async function h(e,t){const r=crypto.getRandomValues(new Uint8Array(12)),n=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:r},e,t)),a=new Uint8Array(12+n.length);return a.set(r),a.set(n,12),a}async function l(e,t){try{return await crypto.subtle.decrypt({name:"AES-GCM",iv:t.slice(0,12)},e,t.slice(12))}catch{return null}}const A=e=>crypto.subtle.importKey("raw",e,"AES-GCM",!1,["encrypt","decrypt"]),T=e=>e.length>5&&c.every((t,r)=>e[r]===t);async function L(e,t){if(!t.length||t.length>255)throw new Error("Hacen falta entre 1 y 255 usuarios");const r=crypto.getRandomValues(new Uint8Array(32)),n=await Promise.all(t.map(async i=>h(await g(i.user,i.password),r))),a=await h(await A(r),await m(JSON.stringify(e),new CompressionStream("gzip"))),o=new Uint8Array(c.length+1+n.length*d+a.length);return o.set(c),o[c.length]=n.length,n.forEach((i,s)=>o.set(i,c.length+1+s*d)),o.set(a,c.length+1+n.length*d),o}async function x(e,t){let r=null;if(T(e)){const n=e[c.length],a=c.length+1;for(let o=0;o<n&&!r;o++){const i=await l(t,e.slice(a+o*d,a+(o+1)*d));i&&(r=await l(await A(i),e.slice(a+n*d)))}}else r=await l(t,e);return r?JSON.parse(E.decode(await m(r,new DecompressionStream("gzip")))):null}const _="quests-access",u="keys",b="app";function w(e,t){return new Promise((r,n)=>{const a=indexedDB.open(_,1);a.onupgradeneeded=()=>a.result.createObjectStore(u),a.onerror=()=>n(a.error),a.onsuccess=()=>{const o=a.result,i=t(o.transaction(u,e).objectStore(u));i.onsuccess=()=>{o.close(),r(i.result)},i.onerror=()=>{o.close(),n(i.error)}}})}const P=()=>w("readonly",e=>e.get(b)),C=e=>w("readwrite",t=>t.put(e,b)),I=()=>w("readwrite",e=>e.delete(b)),U=`
+:root{color-scheme:light dark;--top:#fbfbfd;--bg:#e3e6ea;--card:#ffffff;--ink:#1d1d1f;--dim:#4c5056;--line:#d4d8dd;--btn:#0e5f67;--btn-ink:#fff;--bad:#a8231b}
+@media (prefers-color-scheme:dark){:root{--top:#414b58;--bg:#2a313b;--card:#333c48;--ink:#f3f5f7;--dim:#d0d6dd;--line:#4e5967;--btn:#86dccd;--btn-ink:#10312f;--bad:#ffbd92}}
+html,body{margin:0;min-height:100%;background:linear-gradient(160deg,var(--top),var(--bg)) fixed var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.gate{box-sizing:border-box;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.gate form{box-sizing:border-box;width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:14px}
+.gate h1{margin:0;font-size:28px;line-height:1.2}
+.gate p{margin:0;color:var(--dim)}
+.gate label{display:grid;gap:4px;font-weight:600}
+.gate input[type=text],.gate input[type=password]{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.gate .check{display:flex;gap:8px;align-items:center;font-weight:400}
+.gate button{font:inherit;font-weight:600;min-height:44px;border:0;border-radius:8px;background:var(--btn);color:var(--btn-ink);cursor:pointer}
+.gate button:disabled{opacity:.6;cursor:progress}
+.gate .error{color:var(--bad);font-weight:600}
+.gate .error:empty{display:none}
+`;let p=null;async function S(){if(p)return p;const e=await fetch("./assets/index-e655adfddac2.bin");if(!e.ok)throw new Error(String(e.status));return p=new Uint8Array(await e.arrayBuffer()),p}async function v(e){document.getElementById("gate-style")?.remove();const t=document.createElement("style");t.textContent=e.css,document.head.append(t),document.body.innerHTML=e.body,window.questLock=async()=>{await I().catch(()=>{}),location.reload()},await import(URL.createObjectURL(new Blob([e.js],{type:"text/javascript"})))}function y(e=""){document.body.innerHTML=`<main class="gate"><form autocomplete="on">
+    <h1>LanKit</h1>
+    <p>Esta app es privada. Entra con tu usuario y tu contrase\xF1a.</p>
+    <label>Usuario<input type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Contrase\xF1a<input type="password" name="password" autocomplete="current-password" required></label>
+    <label class="check"><input type="checkbox" name="remember" checked>Recordarme en este dispositivo</label>
+    <p class="error" role="alert"></p>
+    <button type="submit">Entrar</button>
+  </form></main>`;const t=document.querySelector("form"),r=t.querySelector(".error"),n=t.querySelector("button");r.textContent=e,t.querySelector("input[name=username]").focus(),t.addEventListener("submit",a=>{a.preventDefault();const o=new FormData(t);r.textContent="",n.disabled=!0,n.textContent="Comprobando\u2026",(async()=>{try{const i=await g(String(o.get("username")),String(o.get("password"))),s=await x(await S(),i);if(!s){r.textContent="El usuario o la contrase\xF1a no son correctos.";return}o.get("remember")&&await C(i).catch(()=>{}),await v(s)}catch{r.textContent="No se ha podido abrir la app. Si es la primera vez en este dispositivo, necesitas conexi\xF3n."}finally{n.disabled=!1,n.textContent="Entrar"}})()})}async function k(){const e=document.createElement("style");e.id="gate-style",e.textContent=U,document.head.append(e),"serviceWorker"in navigator&&navigator.serviceWorker.register("./sw.js").catch(()=>{});const t=await P().catch(()=>{});if(!t){y();return}try{const r=await x(await S(),t);if(r){await v(r);return}y()}catch{y("No se ha podido abrir la app. Si es la primera vez en este dispositivo, necesitas conexi\xF3n.")}}typeof document<"u"&&k();})();
+</script>
+</body>
+</html>

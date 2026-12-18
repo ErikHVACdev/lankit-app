@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- LanKit · BTI Pro: bolsa de herramientas digital. Cuerpo con el degradado de BTI Pro
+       (#2C7FA0 → #0071E3), destornillador cian y llave ámbar asomando, y en el bolsillo
+       una pantalla con un manómetro (la primera herramienta de la app). -->
+  <defs>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2C7FA0"/>
+      <stop offset="1" stop-color="#0071E3"/>
+    </linearGradient>
+  </defs>
+  <rect id="bg" width="512" height="512" rx="112" fill="#05090F"/>
+
+  <!-- herramientas que asoman (detrás del asa) -->
+  <g stroke-linecap="round">
+    <!-- destornillador -->
+    <path d="M190 150 L170 74" stroke="#A7B4C8" stroke-width="12"/>
+    <path d="M204 214 L188 150" stroke="#22D3EE" stroke-width="34"/>
+    <!-- llave fija -->
+    <path d="M318 214 L340 120" stroke="#F5B83D" stroke-width="24"/>
+  </g>
+  <circle cx="345" cy="98" r="32" fill="#F5B83D"/>
+  <path d="M334 58 L347 98 L374 77 Z" fill="#05090F"/>
+
+  <!-- asa de barra, como las bolsas y cajas de herramientas -->
+  <path d="M112 214 V156 H400 V214" fill="none" stroke="#8A9BB4" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="212" y="140" width="88" height="32" rx="16" fill="#1E2C45" stroke="#8A9BB4" stroke-width="6"/>
+
+  <!-- cuerpo de la bolsa -->
+  <path d="M112 206 H400 Q414 206 417 220 L440 400 Q443 424 418 424 H94 Q69 424 72 400 L95 220 Q98 206 112 206 Z" fill="url(#bag)"/>
+  <!-- boca reforzada y costura -->
+  <path d="M98 214 H414" stroke="#0A3550" stroke-width="18" stroke-linecap="round" opacity=".55"/>
+  <path d="M100 236 H412" stroke="#9FD3F5" stroke-width="4" stroke-dasharray="10 10" opacity=".55"/>
+
+  <!-- bolsillo con pantalla y manómetro -->
+  <rect x="160" y="262" width="192" height="128" rx="26" fill="#0D1726" stroke="#05090F" stroke-width="6"/>
+  <path d="M206 360 A56 56 0 1 1 306 360" fill="none" stroke="#F5B83D" stroke-width="10" stroke-linecap="round"/>
+  <path d="M220 352 A42 42 0 1 1 292 352" fill="none" stroke="#22D3EE" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11"/>
+  <path d="M250 336 L292 298 L297 303 L262 348 Z" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="256" cy="342" r="11" fill="#1E2C45" stroke="#5B6B82" stroke-width="3"/>
+  <circle cx="256" cy="342" r="4" fill="#F87171"/>
+</svg>
